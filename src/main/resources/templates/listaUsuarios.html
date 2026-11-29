@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${Titulo}">Lista de usuarios</title>
+</head>
+<body>
+    <h1 th:text="${Titulo}">Lista de usuarios</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nombre}"></td>
+                <td th:text="${u.email != null ? u.email : 'No tiene email'}"></td>
+                <td>
+                    <span th:text="${u.rol}"></span>
+                    <span th:if="${u.rol == 'profesor'}"> (profesor)</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(usuarios)}">No hay usuarios</p>
+
+    <br><br>
+    <a th:href="@{/usuario}">Ver ficha</a>
+</body>
+</html>

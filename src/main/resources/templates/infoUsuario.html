@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${Titulo}">Pagina Spring Boot</title>
+    <title th:text="${Titulo}">Ficha de usuario</title>
 </head>
 <body>
-    <h1>Informacion del usuario</h1>
-    <li><strong>Nombre:</strong><Span th:text="${resultado.nombre}"></Span></li>>    
+    <h1>Información del usuario</h1>
+    <ul>
+        <li><strong>Nombre:</strong> <span th:text="${resultado.nombre}"></span></li>
+
+        <li>
+            <strong>Email:</strong> 
+            <span th:text="${resultado.email != null ? resultado.email : 'No tiene email'}"></span>
+        </li>
+        
+        <li><strong>Rol:</strong> <span th:text="${resultado.rol}"></span></li>
+    </ul>
 </body>
 </html>
