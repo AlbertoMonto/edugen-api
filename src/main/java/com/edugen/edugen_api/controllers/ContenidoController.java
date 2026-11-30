@@ -17,8 +17,6 @@ import com.edugen.edugen_api.dto.ContenidoDTO;
 @RequestMapping("/api/contenidos")
 public class ContenidoController {
 
-    //@RequestMapping(path = "contenidos", method = RequestMethod.GET)
-    // TODO: devolver contenidoDTO para no exponer la contraseña
     @GetMapping("")
     public List<Contenido> devolverLista(){
         Contenido contenido1 = new Contenido(1, "titulo", "test", "2");
@@ -42,6 +40,7 @@ public class ContenidoController {
         respuesta.add(contenido2);
         return respuesta;
     }
+    
 
 }
 
