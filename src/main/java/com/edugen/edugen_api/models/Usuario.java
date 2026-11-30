@@ -9,7 +9,7 @@ public class Usuario {
         this.email = email;
         this.rol = rol;
         this.id = id;
-        this.password=password;
+        this.password= password;
     }
 
     public String getNombre() {
