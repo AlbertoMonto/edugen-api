@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import com.edugen.edugen_api.datos.DatosPrueba;
 import com.edugen.edugen_api.dto.UsuarioDTO;
 import com.edugen.edugen_api.models.Usuario;
 
@@ -16,7 +17,7 @@ public class UsuarioVistaController {
 
     @GetMapping("/usuario")
     public String mostrarUsuario(Model model) {
-        Usuario u = new Usuario(1, "pedro", null, "alumno", "aaa");
+        Usuario u = DatosPrueba.usuarios().get(2);
         UsuarioDTO dto = new UsuarioDTO(u);
 
         model.addAttribute("Titulo", "Ficha de usuario");
@@ -28,9 +29,10 @@ public class UsuarioVistaController {
     @GetMapping("/usuarios1")
     public String listarUsuarios(Model model) {
         List<UsuarioDTO> lista = new ArrayList<>();
-        Usuario u1 = new Usuario(1, "pedro", "pedro@edugen.com", "alumno", "aaa");
-        Usuario u2 = new Usuario(2, "juan", "juan@edugen.com", "profesor", "aaa");
-        Usuario u3 = new Usuario(3, "alonso", "alonso@edugen.com", "profesor", "aaa");
+        List<Usuario> usuarios = DatosPrueba.usuarios();
+        Usuario u1 = usuarios.get(0);
+        Usuario u2 = usuarios.get(1);
+        Usuario u3 = usuarios.get(2);
 
         lista.add(new UsuarioDTO(u1));
         lista.add(new UsuarioDTO(u2));
@@ -51,9 +53,10 @@ public class UsuarioVistaController {
     @ModelAttribute("usuarios")
     public List<UsuarioDTO> cargarUsuarios() {
         List<UsuarioDTO> lista = new ArrayList<>();
-        lista.add(new UsuarioDTO(new Usuario(1, "pedro", "pedro@edugen.com", "alumno", "aaa")));
-        lista.add(new UsuarioDTO(new Usuario(2, "juan", null, "profesor", "aaa")));
-        lista.add(new UsuarioDTO(new Usuario(3, "alonso", "alonso@edugen.com", "alumno", "aaa")));
+        List<Usuario> usuarios = DatosPrueba.usuarios();
+        lista.add(new UsuarioDTO(usuarios.get(0)));
+        lista.add(new UsuarioDTO(usuarios.get(1)));
+        lista.add(new UsuarioDTO(usuarios.get(2)));
         return lista;
     }
 }
