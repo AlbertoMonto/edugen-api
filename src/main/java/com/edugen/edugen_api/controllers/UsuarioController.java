@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.edugen.edugen_api.datos.DatosPrueba;
 import com.edugen.edugen_api.dto.UsuarioDTO;
-import com.edugen.edugen_api.models.Contenido;
 import com.edugen.edugen_api.models.Usuario;
 
 @RestController
