@@ -1,23 +1,15 @@
 package com.edugen.edugen_api.services;
 
-import org.springframework.stereotype.Service;
+import java.util.Optional;
+
 import com.edugen.edugen_api.models.Contenido;
-import com.edugen.edugen_api.repositories.ContenidoRepository;
 
-@Service 
-public class ContenidoService {
+public interface ContenidoService {
 
-    private final ContenidoRepository repositorio;
+    Contenido buscarPorTitulo(String titulo);
 
-    public ContenidoService(ContenidoRepository repositorio) {
-        this.repositorio = repositorio;
-    }
+    Optional<Contenido> buscarOptional(String titulo);
 
-        public Contenido buscarPorTitulo(String titulo){
-            return repositorio.buscarPorTitulo(titulo);
-        }
+    Contenido guardar(Contenido contenido);
 
-        public Contenido guardar(Contenido contenido) {
-        return repositorio.guardarContenido(contenido);
-    }
 }
