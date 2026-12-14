@@ -10,10 +10,10 @@ public class DatosPrueba {
 
     public static List<Contenido> contenidos() {
         List<Contenido> lista = new ArrayList<>();
-        lista.add(new Contenido(1, "Introducción a Python", "resumen", "secundaria"));
-        lista.add(new Contenido(2, "Fracciones para primaria", "test", "primaria"));
-        lista.add(new Contenido(3, "La célula", "explicación", "secundaria"));
-        lista.add(new Contenido(4, "Sumas y restas", "test", "primaria"));
+        lista.add(new Contenido(1L, "Introducción a Python", "resumen", "secundaria"));
+        lista.add(new Contenido(2L, "Fracciones para primaria", "test", "primaria"));
+        lista.add(new Contenido(3L, "La célula", "explicación", "secundaria"));
+        lista.add(new Contenido(4L, "Sumas y restas", "test", "primaria"));
         return lista;
     }
 

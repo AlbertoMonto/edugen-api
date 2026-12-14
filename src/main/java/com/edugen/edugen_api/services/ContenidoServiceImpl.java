@@ -20,19 +20,19 @@ public class ContenidoServiceImpl implements ContenidoService{
 
     @Override
     public Contenido buscarPorTitulo(String titulo) {
-        return repositorio.buscarPorTitulo(titulo);
+        return repositorio.findByTituloIgnoreCase(titulo).orElse(null);
     }
 
     @Override
     public Optional<Contenido> buscarOptional(String titulo) {
-        return Optional.ofNullable(repositorio.buscarPorTitulo(titulo));
+        return repositorio.findByTituloIgnoreCase(titulo);
     }
 
     @Override
     public Contenido guardar(Contenido contenido) {
         String texto = contenido.getTitulo();
         contenido.setTitulo(formateador.formatear(texto));
-        return repositorio.guardarContenido(contenido);
+        return repositorio.save(contenido);
     }
 
 }

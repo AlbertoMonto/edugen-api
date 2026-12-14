@@ -1,14 +1,12 @@
 package com.edugen.edugen_api.repositories;
 
-import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.edugen.edugen_api.models.Contenido;
 
-public interface ContenidoRepository {
+public interface ContenidoRepository extends JpaRepository<Contenido, Long> {
 
-    List<Contenido> listarContenidos();
-    
-    Contenido buscarPorTitulo(String titulo);
-
-    Contenido guardarContenido(Contenido contenido);
+    Optional<Contenido> findByTituloIgnoreCase(String titulo);
 }
