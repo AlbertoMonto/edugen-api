@@ -15,4 +15,6 @@ public interface ContenidoService {
 
     List<Contenido> listar();
 
+    void eliminar(Long id);
+
 }

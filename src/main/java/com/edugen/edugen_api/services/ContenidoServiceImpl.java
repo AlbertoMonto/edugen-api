@@ -41,4 +41,9 @@ public class ContenidoServiceImpl implements ContenidoService {
         return repositorio.findAll();
     }
 
+    @Override
+    public void eliminar(Long id) {
+        repositorio.deleteById(id);
+    }
+
 }
