@@ -1,5 +1,6 @@
 package com.edugen.edugen_api.services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -8,7 +9,7 @@ import com.edugen.edugen_api.repositories.ContenidoRepository;
 import com.edugen.edugen_api.utils.FormateadorTitulos;
 
 @Service
-public class ContenidoServiceImpl implements ContenidoService{
+public class ContenidoServiceImpl implements ContenidoService {
 
     private final ContenidoRepository repositorio;
     private final FormateadorTitulos formateador;
@@ -33,6 +34,11 @@ public class ContenidoServiceImpl implements ContenidoService{
         String texto = contenido.getTitulo();
         contenido.setTitulo(formateador.formatear(texto));
         return repositorio.save(contenido);
+    }
+
+    @Override
+    public List<Contenido> listar() {
+        return repositorio.findAll();
     }
 
 }
