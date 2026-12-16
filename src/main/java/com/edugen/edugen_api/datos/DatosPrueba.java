@@ -19,9 +19,9 @@ public class DatosPrueba {
 
     public static List<Usuario> usuarios() {
         List<Usuario> lista = new ArrayList<>();
-        lista.add(new Usuario(1, "pedro", "pedro@edugen.com", "alumno", "aaa"));
-        lista.add(new Usuario(2, "juan", "juan@edugen.com", "profesor", "bbb"));
-        lista.add(new Usuario(3, "alonso", null, "alumno", "ccc"));
+        lista.add(new Usuario(1L, "pedro", "pedro@edugen.com", "alumno", "aaa"));
+        lista.add(new Usuario(2L, "juan", "juan@edugen.com", "profesor", "bbb"));
+        lista.add(new Usuario(3L, "alonso", null, "alumno", "ccc"));
         return lista;
     }
 }

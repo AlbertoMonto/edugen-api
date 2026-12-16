@@ -13,39 +13,39 @@ import org.springframework.web.bind.annotation.RestController;
 import com.edugen.edugen_api.datos.DatosPrueba;
 import com.edugen.edugen_api.dto.UsuarioDTO;
 import com.edugen.edugen_api.models.Usuario;
+import com.edugen.edugen_api.services.UsuarioService;
 
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
 
+    private final UsuarioService servicio;
+
+    public UsuarioController( UsuarioService servicio){
+        this.servicio = servicio;
+    }
+
     @GetMapping
     public List<UsuarioDTO> devolverLista() {
         List<UsuarioDTO> respuesta = new ArrayList<>();
-        for (Usuario u : DatosPrueba.usuarios()) {
+        for (Usuario u : servicio.listar()) {
             respuesta.add(new UsuarioDTO(u));
         }
         return respuesta;
     }
 
-    @GetMapping("/primero")
-    public UsuarioDTO devolverPrimero() {
-        return new UsuarioDTO(DatosPrueba.usuarios().get(0));
-    }
-
     @GetMapping("/{id}")
-    public UsuarioDTO buscar(@PathVariable long id) {
-        for (Usuario u : DatosPrueba.usuarios()) {
-            UsuarioDTO uDTO = new UsuarioDTO(u);
-            if (u.getId() == id) {
-                return uDTO;
-            }
-        }
-        return null;
+    public UsuarioDTO buscar(@PathVariable Long id) {
+        Usuario u = servicio.buscarPorId(id);
+        UsuarioDTO uDto = new UsuarioDTO(u);
+        return uDto;
+        
+        
     }
 
     @PostMapping
     public UsuarioDTO crear(@RequestBody Usuario usuario) {
-        UsuarioDTO usuarioDTO= new UsuarioDTO(usuario);
+        UsuarioDTO usuarioDTO = new UsuarioDTO(servicio.guardar(usuario));
         return usuarioDTO;
     }
 }

@@ -4,9 +4,9 @@ import com.edugen.edugen_api.models.Usuario;
 
 public class UsuarioDTO {
     private String nombre, email, rol;
-    private long id;
+    private Long id;
 
-    public UsuarioDTO(long id, String nombre, String email, String rol) {
+    public UsuarioDTO(Long id, String nombre, String email, String rol) {
         this.nombre = nombre;
         this.email = email;
         this.rol = rol;
@@ -44,11 +44,11 @@ public class UsuarioDTO {
         this.rol = rol;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 }

@@ -1,15 +1,26 @@
 package com.edugen.edugen_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Usuario {
     private String nombre, email, rol, password;
-    private long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public Usuario(long id, String nombre, String email, String rol, String password) {
+    public Usuario() {
+    }
+
+    public Usuario(Long id, String nombre, String email, String rol, String password) {
         this.nombre = nombre;
         this.email = email;
         this.rol = rol;
         this.id = id;
-        this.password= password;
+        this.password = password;
     }
 
     public String getNombre() {
@@ -36,11 +47,11 @@ public class Usuario {
         this.rol = rol;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

@@ -21,4 +21,14 @@ public class ManejadorErrores {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(cuerpo);
 
     }
+
+    @ExceptionHandler(UsuarioNoEncontradoException.class)
+    public ResponseEntity<Map<String, Object>> UsuarioNoEncontrado(UsuarioNoEncontradoException ex) {
+        Map<String, Object> cuerpo = new HashMap<>();
+        cuerpo.put("mensaje", ex.getMessage());
+        cuerpo.put("hora", LocalDateTime.now());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(cuerpo);
+
+    }
 }

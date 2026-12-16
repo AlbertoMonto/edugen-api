@@ -1,0 +1,44 @@
+package com.edugen.edugen_api.services;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+import com.edugen.edugen_api.exceptions.UsuarioNoEncontradoException;
+import com.edugen.edugen_api.models.Usuario;
+import com.edugen.edugen_api.repositories.UsuarioRepository;
+import com.edugen.edugen_api.utils.FormateadorTitulos;
+
+@Service
+public class UsuarioServiceImpl implements UsuarioService {
+
+    private final UsuarioRepository repositorio;
+    private final FormateadorTitulos formateador;
+
+    public UsuarioServiceImpl(UsuarioRepository repositorio, FormateadorTitulos formateador) {
+        this.repositorio = repositorio;
+        this.formateador = formateador;
+    }
+
+    @Override
+    public List<Usuario> listar() {
+        return repositorio.findAll();
+    }
+
+    @Override
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return repositorio.findByEmailIgnoreCase(email);
+    }
+
+    @Override
+    public Usuario guardar(Usuario usuario) {
+        String texto = usuario.getNombre();
+        usuario.setNombre(formateador.formatear(texto));
+        return repositorio.save(usuario);
+    }
+
+    @Override
+    public Usuario buscarPorId(Long id) {
+        return repositorio.findById(id).orElseThrow(() -> new UsuarioNoEncontradoException(id));
+    }
+
+}

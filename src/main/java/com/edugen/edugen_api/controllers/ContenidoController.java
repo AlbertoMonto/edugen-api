@@ -15,8 +15,6 @@ import com.edugen.edugen_api.dto.ContenidoDTO;
 
 
 
-
-
 @RestController 
 @RequestMapping("/api/contenidos")
 public class ContenidoController {
