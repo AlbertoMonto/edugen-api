@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+
+import com.edugen.edugen_api.exceptions.ContenidoNoEncontradoException;
 import com.edugen.edugen_api.models.Contenido;
 import com.edugen.edugen_api.repositories.ContenidoRepository;
 import com.edugen.edugen_api.utils.FormateadorTitulos;
@@ -44,6 +46,18 @@ public class ContenidoServiceImpl implements ContenidoService {
     @Override
     public void eliminar(Long id) {
         repositorio.deleteById(id);
+    }
+
+    @Override
+    public Contenido actualizar(Long id, Contenido datos) {
+        Contenido existente = repositorio.findById(id)
+                .orElseThrow(() -> new ContenidoNoEncontradoException(String.valueOf(id)));
+
+        existente.setTitulo(formateador.formatear(datos.getTitulo()));
+        existente.setTipo(datos.getTipo());
+        existente.setNivel(datos.getNivel());
+
+        return repositorio.save(existente);
     }
 
 }

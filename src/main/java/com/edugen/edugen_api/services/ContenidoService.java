@@ -13,6 +13,8 @@ public interface ContenidoService {
 
     Contenido guardar(Contenido contenido);
 
+    Contenido actualizar(Long id, Contenido datos);
+
     List<Contenido> listar();
 
     void eliminar(Long id);
