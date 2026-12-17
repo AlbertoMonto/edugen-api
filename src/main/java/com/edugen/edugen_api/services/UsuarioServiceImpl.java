@@ -2,6 +2,8 @@ package com.edugen.edugen_api.services;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.edugen.edugen_api.exceptions.UsuarioNoEncontradoException;
 import com.edugen.edugen_api.models.Usuario;
@@ -13,10 +15,12 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     private final UsuarioRepository repositorio;
     private final FormateadorTitulos formateador;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioServiceImpl(UsuarioRepository repositorio, FormateadorTitulos formateador) {
+    public UsuarioServiceImpl(UsuarioRepository repositorio, FormateadorTitulos formateador, PasswordEncoder passwordEncoder) {
         this.repositorio = repositorio;
         this.formateador = formateador;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -32,6 +36,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public Usuario guardar(Usuario usuario) {
         String texto = usuario.getNombre();
+        String password = passwordEncoder.encode(usuario.getPassword());
+        usuario.setPassword(password);
         usuario.setNombre(formateador.formatear(texto));
         return repositorio.save(usuario);
     }

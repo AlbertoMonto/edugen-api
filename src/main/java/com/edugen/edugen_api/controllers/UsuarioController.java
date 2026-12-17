@@ -9,8 +9,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.edugen.edugen_api.datos.DatosPrueba;
 import com.edugen.edugen_api.dto.UsuarioDTO;
 import com.edugen.edugen_api.models.Usuario;
 import com.edugen.edugen_api.services.UsuarioService;
