@@ -39,6 +39,7 @@ public class UsuarioServiceImpl implements UsuarioService {
         String password = passwordEncoder.encode(usuario.getPassword());
         usuario.setPassword(password);
         usuario.setNombre(formateador.formatear(texto));
+        usuario.setRol("USER");
         return repositorio.save(usuario);
     }
 

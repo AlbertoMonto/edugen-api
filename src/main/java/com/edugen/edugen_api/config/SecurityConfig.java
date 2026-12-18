@@ -24,6 +24,11 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(reglas -> reglas
                 .requestMatchers(HttpMethod.POST, "/api/usuarios").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/usuarios/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/busqueda/**").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/busqueda/**").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/busqueda/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/busqueda/**").hasRole("ADMIN")
                 .anyRequest().authenticated());
 
         http.httpBasic(Customizer.withDefaults());
