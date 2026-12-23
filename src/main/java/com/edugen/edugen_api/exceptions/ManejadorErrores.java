@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -47,6 +48,12 @@ public class ManejadorErrores {
     @ExceptionHandler(EmailYaRegistradoException.class)
     public ResponseEntity<Map<String, Object>> emailYaRegistrado(EmailYaRegistradoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(crearCuerpo(ex.getMessage()));
+
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> conflictoDeDatos(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(crearCuerpo("Los datos entran en conflicto con información ya existente"));
 
     }
 
