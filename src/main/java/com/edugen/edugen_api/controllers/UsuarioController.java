@@ -9,9 +9,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.edugen.edugen_api.dto.RegistroUsuarioDTO;
 import com.edugen.edugen_api.dto.UsuarioDTO;
 import com.edugen.edugen_api.models.Usuario;
 import com.edugen.edugen_api.services.UsuarioService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/usuarios")
@@ -42,7 +46,11 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public UsuarioDTO crear(@RequestBody Usuario usuario) {
+    public UsuarioDTO crear(@Valid @RequestBody RegistroUsuarioDTO datos) {
+        Usuario usuario = new Usuario();
+        usuario.setEmail(datos.getEmail());
+        usuario.setNombre(datos.getNombre());
+        usuario.setPassword(datos.getPassword());
         UsuarioDTO usuarioDTO = new UsuarioDTO(servicio.guardar(usuario));
         return usuarioDTO;
     }
