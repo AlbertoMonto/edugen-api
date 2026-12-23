@@ -9,4 +9,6 @@ import com.edugen.edugen_api.models.Contenido;
 public interface ContenidoRepository extends JpaRepository<Contenido, Long> {
 
     Optional<Contenido> findByTituloIgnoreCase(String titulo);
+
+    
 }

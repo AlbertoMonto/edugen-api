@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.edugen.edugen_api.exceptions.EmailYaRegistradoException;
 import com.edugen.edugen_api.exceptions.UsuarioNoEncontradoException;
 import com.edugen.edugen_api.models.Usuario;
 import com.edugen.edugen_api.repositories.UsuarioRepository;
@@ -17,7 +19,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final FormateadorTitulos formateador;
     private final PasswordEncoder passwordEncoder;
 
-    public UsuarioServiceImpl(UsuarioRepository repositorio, FormateadorTitulos formateador, PasswordEncoder passwordEncoder) {
+    public UsuarioServiceImpl(UsuarioRepository repositorio, FormateadorTitulos formateador,
+            PasswordEncoder passwordEncoder) {
         this.repositorio = repositorio;
         this.formateador = formateador;
         this.passwordEncoder = passwordEncoder;
@@ -35,11 +38,16 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public Usuario guardar(Usuario usuario) {
+        if (repositorio.existsByEmailIgnoreCase(usuario.getEmail())) {
+            throw new EmailYaRegistradoException(usuario.getEmail());
+        }
+
         String texto = usuario.getNombre();
         String password = passwordEncoder.encode(usuario.getPassword());
         usuario.setPassword(password);
         usuario.setNombre(formateador.formatear(texto));
         usuario.setRol("USER");
+
         return repositorio.save(usuario);
     }
 
