@@ -1,29 +1,71 @@
 package com.edugen.edugen_api.models;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import com.edugen.edugen_api.models.enums.EstadoContenido;
+import com.edugen.edugen_api.models.enums.NivelContenido;
+import com.edugen.edugen_api.models.enums.TipoContenido;
+import com.edugen.edugen_api.models.enums.Visibilidad;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-public class Contenido implements Cloneable {
+public class Contenido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String titulo, tipo, nivel, tema, idioma, modeloIA;
+    private String titulo, tema, idioma, modeloIA;
     private Integer tokens;
+
+    @Enumerated(EnumType.STRING)
+    private NivelContenido nivel;
+
+    @Enumerated(EnumType.STRING)
+    private TipoContenido tipo;
+
+    @Enumerated(EnumType.STRING)
+    private EstadoContenido estado = EstadoContenido.GENERANDO;
+
+    @Enumerated(EnumType.STRING)
+    private Visibilidad visibilidad = Visibilidad.PRIVADO;
+
+    @Column(columnDefinition = "TEXT")
+    private String cuerpo;
+
+    @CreationTimestamp
+    private LocalDateTime fechaCreacion;
+
+    @UpdateTimestamp
+    private LocalDateTime fechaModificacion;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "autor_id", nullable = false)
+    private Usuario autor;
 
     // Constructor para Hibernate
     public Contenido() {
 
     }
 
-    public Contenido(Long id, String titulo, String tipo, String nivel) {
+    public Contenido(Long id, String titulo, TipoContenido tipo, NivelContenido nivel) {
         this.id = id;
         this.titulo = titulo;
         this.tipo = tipo;
         this.nivel = nivel;
+
     }
 
     public Long getId() {
@@ -42,19 +84,19 @@ public class Contenido implements Cloneable {
         this.titulo = titulo;
     }
 
-    public String getTipo() {
+    public TipoContenido getTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(TipoContenido tipo) {
         this.tipo = tipo;
     }
 
-    public String getNivel() {
+    public NivelContenido getNivel() {
         return nivel;
     }
 
-    public void setNivel(String nivel) {
+    public void setNivel(NivelContenido nivel) {
         this.nivel = nivel;
     }
 
@@ -90,13 +132,45 @@ public class Contenido implements Cloneable {
         this.tokens = tokens;
     }
 
-    @Override
-    public Contenido clone() {
-        try {
-            return (Contenido) super.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError(e);
-        }
+    public EstadoContenido getEstado() {
+        return estado;
     }
 
+    public void setEstado(EstadoContenido estado) {
+        this.estado = estado;
+    }
+
+    public Visibilidad getVisibilidad() {
+        return visibilidad;
+    }
+
+    public void setVisibilidad(Visibilidad visibilidad) {
+        this.visibilidad = visibilidad;
+    }
+
+    public String getCuerpo() {
+        return cuerpo;
+    }
+
+    public void setCuerpo(String cuerpo) {
+        this.cuerpo = cuerpo;
+    }
+
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
+    }
+
+    public Usuario getAutor() {
+        return autor;
+    }
+
+    public void setAutor(Usuario autor) {
+        this.autor = autor;
+    }
+
+    
 }
