@@ -11,7 +11,8 @@ public class Contenido implements Cloneable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String titulo, tipo, nivel;
+    private String titulo, tipo, nivel, tema, idioma, modeloIA;
+    private Integer tokens;
 
     // Constructor para Hibernate
     public Contenido() {
@@ -55,6 +56,38 @@ public class Contenido implements Cloneable {
 
     public void setNivel(String nivel) {
         this.nivel = nivel;
+    }
+
+    public String getTema() {
+        return tema;
+    }
+
+    public void setTema(String tema) {
+        this.tema = tema;
+    }
+
+    public String getIdioma() {
+        return idioma;
+    }
+
+    public void setIdioma(String idioma) {
+        this.idioma = idioma;
+    }
+
+    public String getModeloIA() {
+        return modeloIA;
+    }
+
+    public void setModeloIA(String modeloIA) {
+        this.modeloIA = modeloIA;
+    }
+
+    public Integer getTokens() {
+        return tokens;
+    }
+
+    public void setTokens(Integer tokens) {
+        this.tokens = tokens;
     }
 
     @Override
